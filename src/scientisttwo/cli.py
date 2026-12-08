@@ -325,6 +325,9 @@ def main():
     except (ValueError, IntegrityError, PrerequisiteError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise SystemExit(2) from error
+    except (FileNotFoundError, IsADirectoryError, NotADirectoryError, PermissionError) as error:
+        typer.echo(f"Error: cannot read {error.filename}: {error.strerror}", err=True)
+        raise SystemExit(2) from error
 
 
 if __name__ == "__main__":
